@@ -161,6 +161,8 @@ export type Dictionary = {
     support: Link[];
     legalTitle: string;
     supportTitle: string;
+    supportPage: string;
+    appPrivacy: string;
     socialTitle: string;
     rights: string;
     madeIn: string;

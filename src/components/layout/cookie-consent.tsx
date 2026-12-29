@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Dictionary } from "@/i18n/types";
 import { OPEN_CONSENT_EVENT, readConsent, writeConsent, type Consent } from "@/lib/consent";
 import { Button } from "@/components/ui/button";
+import { isAppPage } from "@/i18n/paths";
 import { cn } from "@/lib/cn";
 
 type Props = { dict: Dictionary["cookie"]; policyHref: string };
@@ -15,9 +17,11 @@ type Props = { dict: Dictionary["cookie"]; policyHref: string };
  */
 export function CookieConsent({ dict, policyHref }: Props) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (readConsent() !== null) return;
+    // Mağazaların açtığı sayfalarda bant metnin üstüne binmesin; alt menüdeki bağlantıdan yine açılır.
+    if (readConsent() !== null || isAppPage(pathname)) return;
     // İlk ekrandaki butonu kapatmasın diye bant, ziyaretçi açılışı geçince sorar.
     // O ana kadar onay yok sayılır, pazarlama aracı yüklenmez.
     const ask = () => {
@@ -28,7 +32,7 @@ export function CookieConsent({ dict, policyHref }: Props) {
     ask();
     window.addEventListener("scroll", ask, { passive: true });
     return () => window.removeEventListener("scroll", ask);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const reopen = () => setOpen(true);

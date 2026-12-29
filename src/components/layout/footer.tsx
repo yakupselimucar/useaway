@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
+import { pageHref } from "@/i18n/paths";
 import type { Dictionary } from "@/i18n/types";
 import { Container } from "@/components/ui/container";
 import { CookieSettingsButton } from "./cookie-consent";
@@ -15,8 +16,14 @@ const linkClass = "inline-flex items-center text-[17px] max-lg:min-h-11 text-haz
 export function Footer({ lang, dict, closing = false }: Props) {
   const f = dict.footer;
   const columns = [
-    { title: f.supportTitle, links: f.support },
-    { title: f.legalTitle, links: Object.values(dict.legal.docs).map((d) => ({ label: d.title, href: `/${lang}/${d.path}` })) },
+    { title: f.supportTitle, links: [{ label: f.supportPage, href: pageHref(lang, "support") }, ...f.support] },
+    {
+      title: f.legalTitle,
+      links: [
+        ...Object.values(dict.legal.docs).map((d) => ({ label: d.title, href: `/${lang}/${d.path}/` })),
+        { label: f.appPrivacy, href: pageHref(lang, "appPrivacy") },
+      ],
+    },
     { title: f.socialTitle, links: site.social },
   ];
 

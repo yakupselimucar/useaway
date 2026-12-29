@@ -53,6 +53,11 @@ Ortak parçalar: `use-scene-progress` (kaydırma ilerlemesi), `frame-sequence` (
 | Renkler, yazı ölçeği | `src/app/globals.css` (`@theme`) |
 | Bölümlerin sırası | `src/app/[lang]/page.tsx` |
 
+## Mağaza sayfaları (adresleri DEĞİŞTİRME)
+
+`/tr/uygulama-gizlilik/`, `/en/app-privacy/`, `/tr/destek/`, `/en/support/`: App Store ve Google Play bu adresleri açar.
+Metinler `src/content/pages/*.md`, adres listesi `src/i18n/paths.ts`. Metin uygulamanın davranışını anlatır; uygulama değişmeden değiştirme.
+
 ## Satışı açmak (Shopier)
 
 Bağlantı yokken site bekleme listesi toplar. `src/config/site.ts` içindeki `shopier` alanı dolunca kendiliğinden satışa geçer:

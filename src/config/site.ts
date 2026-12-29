@@ -14,7 +14,7 @@ export const site = {
   name: "away",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://useaway.co",
   foundedYear: 2026,
-  email: "merhaba@away.example",
+  email: "fromphoneaway@gmail.com",
   /**
    * Satış Shopier'de. Bağlantı yokken site bekleme listesi toplar; yazılınca kendiliğinden satışa geçer.
    *

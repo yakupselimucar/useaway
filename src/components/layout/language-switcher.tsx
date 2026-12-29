@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localeNames, locales, rememberLocale, type Locale } from "@/i18n/config";
+import { translatePath } from "@/i18n/paths";
 import { cn } from "@/lib/cn";
 
 type Props = { lang: Locale; label: string; className?: string };
@@ -13,14 +14,13 @@ type Props = { lang: Locale; label: string; className?: string };
  */
 export function LanguageSwitcher({ lang, label, className }: Props) {
   const pathname = usePathname();
-  const rest = pathname.replace(/^\/(tr|en)(?=\/|$)/, "");
 
   return (
     <nav aria-label={label} className={cn("-mx-2 flex items-center text-[15px] font-medium", className)}>
       {locales.map((l) => (
         <Link
           key={l}
-          href={`/${l}${rest}`}
+          href={translatePath(pathname, l)}
           hrefLang={l}
           lang={l}
           aria-current={l === lang ? "true" : undefined}

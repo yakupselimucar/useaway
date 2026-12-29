@@ -167,8 +167,8 @@ export const en: Dictionary = {
       { label: "Payment", body: "Once. The app is free and every feature is included." },
       { label: "Phones", body: "iPhones on iOS 17 or later, and phones with NFC on Android 12 or later." },
       { label: "Household", body: `One ${n} works with as many phones as you like. Everyone picks their own list.` },
-      { label: "Emergencies", body: `Calls and messages never lock. If ${n} isn’t with you, the app gives you 5 emergency unlocks.` },
-      { label: "Commitment", body: "With Strict Mode on, deleting the app won’t get you past the lock." },
+      { label: "Emergencies", body: `Calls never lock. Messages stay open unless you choose to block them. If ${n} isn’t with you, the app gives you 5 emergency unlocks.` },
+      { label: "Commitment", body: "With Strict Mode on, deleting the app won’t get you past the lock (iPhone)." },
       { label: "Returns", body: "Within 30 days, no questions asked." },
       { label: "Warranty", body: "2 years." },
     ],
@@ -227,7 +227,7 @@ export const en: Dictionary = {
     items: [
       {
         q: "Can’t I just delete the app to get around it?",
-        a: `We tried that too, which is why Strict Mode exists. While it’s on, you can’t delete the ${n} app or change the settings that would unlock your phone.`,
+        a: `We tried that too, which is why Strict Mode exists. On iPhone, with Strict Mode on, apps can’t be deleted while a session runs. Android has no Strict Mode.`,
       },
       {
         q: `If I lose ${n}, does my phone stay locked?`,
@@ -235,7 +235,7 @@ export const en: Dictionary = {
       },
       {
         q: "What happens in an emergency?",
-        a: "Calls, messages and the apps you leave open never lock. If you need a locked app right then, use an emergency unlock. If you run out, write to us and we’ll add more.",
+        a: "Calls never lock. Messages stay open unless you choose to block them. If you need a locked app right then, use an emergency unlock. You can have up to 5; one comes back at the start of each month.",
       },
       {
         q: "Why can’t a free app do the same thing?",
@@ -260,6 +260,8 @@ export const en: Dictionary = {
     seconds: "sec",
     rest: "The rest is yours.",
     supportTitle: "Support",
+    supportPage: "Help and questions",
+    appPrivacy: "App privacy",
     support: [
       { label: "Contact", href: `mailto:${site.email}` },
       { label: "For organizations", href: `mailto:${site.email}?subject=Organizations` },

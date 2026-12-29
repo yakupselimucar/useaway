@@ -166,8 +166,8 @@ export const tr: Dictionary = {
       { label: "Ödeme", body: "Bir kez. Uygulama ücretsiz, bütün özellikler içinde." },
       { label: "Telefon", body: "iOS 17 ve üzeri iPhone’lar, NFC’si olan Android 12 ve üzeri telefonlar." },
       { label: "Ev halkı", body: `Bir ${n} istediğin kadar telefonla çalışır. Herkes kendi listesini seçer.` },
-      { label: "Acil durum", body: `Aramalar ve mesajlar hiç kilitlenmez. ${n} yanında değilse uygulamada 5 acil açma hakkın var.` },
-      { label: "Kararlılık", body: "Katı Mod açıkken uygulama silinerek kilit aşılamaz." },
+      { label: "Acil durum", body: `Aramalar hiç kilitlenmez. Mesajlar, sen seçmediğin sürece açık kalır. ${n} yanında değilse uygulamada 5 acil açma hakkın var.` },
+      { label: "Kararlılık", body: "Katı Mod açıkken uygulama silinerek kilit aşılamaz (iPhone)." },
       { label: "İade", body: "30 gün içinde, sebep sormadan." },
       { label: "Garanti", body: "2 yıl." },
     ],
@@ -226,7 +226,7 @@ export const tr: Dictionary = {
     items: [
       {
         q: "Uygulamayı silip kilidi aşamaz mıyım?",
-        a: `Biz de denedik, o yüzden Katı Mod var. Katı Mod açıkken ${n} uygulamasını silemez, kilidi açacak ayarları değiştiremezsin.`,
+        a: `Biz de denedik, o yüzden Katı Mod var. iPhone'da Katı mod açıkken oturum boyunca uygulamalar silinemez. Android'de Katı mod yok.`,
       },
       {
         q: `${n}’i kaybedersem telefonum kilitli mi kalır?`,
@@ -234,7 +234,7 @@ export const tr: Dictionary = {
       },
       {
         q: "Acil bir durumda ne olur?",
-        a: "Aramalar, mesajlar ve açık bıraktığın uygulamalar hiç kilitlenmez. Kilitli bir uygulamaya o an ihtiyacın olursa acil açma hakkını kullanırsın. Haklarını bitirirsen bize yaz, yenilerini tanımlayalım.",
+        a: "Aramalar hiç kilitlenmez. Mesajlar, sen seçmediğin sürece açık kalır. Kilitli bir uygulamaya o an ihtiyacın olursa acil açma hakkını kullanırsın. En fazla 5 hakkın olur, her ayın başında 1 hak geri gelir.",
       },
       {
         q: `Aynı işi neden ücretsiz bir uygulama yapmıyor?`,
@@ -265,6 +265,8 @@ export const tr: Dictionary = {
     seconds: "saniye",
     rest: "Gerisi senin.",
     supportTitle: "Destek",
+    supportPage: "Yardım ve sorular",
+    appPrivacy: "Uygulama gizliliği",
     support: [
       { label: "İletişim", href: `mailto:${site.email}` },
       { label: "Kurumlar için", href: `mailto:${site.email}?subject=Kurumsal` },

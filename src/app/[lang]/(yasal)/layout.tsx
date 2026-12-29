@@ -21,7 +21,6 @@ export default async function LegalLayout({ children }: { children: React.ReactN
       </header>
       <main id="icerik">
         <Container className="max-w-[52rem] py-16 md:py-24">
-          <p className="mb-10 border-l-2 border-signal-deep pl-4 text-[15px]">{dict.legal.draftNote}</p>
           {children}
         </Container>
       </main>
