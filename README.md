@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# away: lansman sitesi
 
-## Getting Started
+Ürünün tanıtım ve bekleme listesi sitesi. Next.js 16 (App Router), TypeScript, Tailwind CSS v4.
 
-First, run the development server:
+## Çalıştırma
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build      # düz HTML olarak out/ klasörüne çıkar
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Yayın
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Adres: https://useaway.co (GitHub Pages). `main` dalına gönderilen her değişikliği `.github/workflows/pages.yml` yayınlar.
+Sunucu yoktur (`output: "export"`): Server Action, `proxy.ts`, rewrite ve görsel optimizasyonu kullanılamaz.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+GitHub'da depo ayarlarındaki Actions değişkenleri (değiştirince iş akışını yeniden çalıştır):
 
-## Learn More
+- `WAITLIST_WEBHOOK_URL`: bekleme listesi kayıtlarının gideceği adres.
+- `META_PIXEL_ID`: Meta Pixel kimliği (isteğe bağlı).
 
-To learn more about Next.js, take a look at the following resources:
+## Sayfanın kurgusu
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tek ürün, tek hikâye: "Telefonun yanında. Anahtarı uzakta." Kaydırdıkça sahneler adım adım ilerler.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Açılış** (`scenes/hero`): başlığın iki cümlesi bilerek birbirinden uzak durur.
+2. **Gece saati** (`scenes/clock-scene`): kaydırdıkça saat 22.14'ten 00.38'e gider, akış hiç bitmez.
+3. **Dokunma** (`scenes/tap-scene`): telefon away'e değer, sayfa geceden gündüze döner.
+4. **Ürün turu** (`scenes/product-scene`): dört poz; ölçüler ve mıknatıs.
+5. **Kimler için** (`scenes/day-scene`): günün dört saati, dört kişi.
+6. **Neden bu, kaça geliyor, künye, satın alma, sorular** (`sections/*`).
 
-## Deploy on Vercel
+Ortak parçalar: `use-scene-progress` (kaydırma ilerlemesi), `frame-sequence` (kare oynatıcı), `steps`, `ticks`.
+"Hareketi azalt" ayarı açıksa ya da veri tasarrufu varsa yalnız ana pozlar gösterilir.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Telefon kuralları
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Dokunulan her yer en az 44 px, form alanları en az 16 px (altına inilirse iPhone sayfayı yakınlaştırır).
+- Sahneler `lvh`, içindeki yazılar `svh` boyunda: Safari'nin alt çubuğu yazıyı kapatmaz, arkası boş kalmaz.
+- Açılışta fotoğrafın altı "Anahtarı uzakta." satırına bağlı; kısa ekranda da yazı ürüne binmez.
+- `globals.css` içindeki `wide`, `side`, `short` ekranları yan tutulan telefon için.
+- Çerez bandı açılış ekranı geçilince çıkar, ilk butonu kapatmaz.
+- Büyük değişiklikten sonra 320, 390 ve 844×390 boylarında ve gerçek iPhone Safari'de (Xcode simülatörü) bak.
+
+## Neyi nereden değiştiririm?
+
+| Ne | Dosya |
+|----|-------|
+| Shopier bağlantıları, marka adı, e-posta, sosyal medya | `src/config/site.ts` |
+| Türkçe metinler ve fiyat | `src/i18n/dictionaries/tr.ts` |
+| İngilizce metinler ve fiyat | `src/i18n/dictionaries/en.ts` |
+| Renkler, yazı ölçeği | `src/app/globals.css` (`@theme`) |
+| Bölümlerin sırası | `src/app/[lang]/page.tsx` |
+
+## Satışı açmak (Shopier)
+
+Bağlantı yokken site bekleme listesi toplar. `src/config/site.ts` içindeki `shopier` alanı dolunca kendiliğinden satışa geçer:
+butonlar "Satın al" olur, form yerine "Shopier'de satın al" butonu gelir.
+
+- **Her renk için ayrı ürün (önerilen):** `colors` alanına üç bağlantıyı yaz. Müşteri seçtiği rengin sayfasına gider.
+- **Tek ürün, renk varyasyonlu:** yalnız `product` alanını doldur. Müşteri rengi Shopier'de bir kez daha seçer, site bunu hatırlatır.
+- `shipDays`: kargoya veriliş süresi (iş günü). Boşsa sitede süre sözü verilmez.
+
+Shopier'deki fiyat, renk adları (Kil, Gece, Tebeşir), kargo ve iade koşulları siteyle aynı olmalı.
+Satışın kendisi Shopier'de gerçekleşir; sitedeki Pixel yalnız Shopier'e geçişi (`InitiateCheckout`) görür.
+
+## Diller (TR / EN)
+- Adresler `/tr/` ve `/en/`. Kök adres (`/`) `public/index.html` ile tarayıcı diline göre yönlendirir
+  (Türkçe → `/tr/`, diğer diller → `/en/`); seçilen dil çerezde hatırlanır.
+- İki sözlük aynı tipe (`src/i18n/types.ts`) uymak zorunda: bir dilde alan eksikse derleme hata verir.
+- İngilizce yasal sayfa adresleri: `/en/data-protection/`, `/en/privacy/`, `/en/cookies/`.
+
+### Görseller
+- Fotoğraflar Google Flow (Nano Banana 3, 2K) ile, final 50×15 mm ürün render'ı referans verilerek üretildi.
+  Ham dosyalar `../tasarim/site-foto/flow/v2/`. Her sahnenin yatay ve dikey (telefon) kadrajı ayrı.
+- Ürün hareketleri doğrudan 3B modelden: `../tasarim/scripts/away_site_sekans.py` (Blender) kareleri üretir,
+  `../tasarim/scripts/site_kareleri.py` siteye uygun WebP'ye çevirir (`public/seq/`).
+- Telefonun ekranı görsel değil HTML: köşe koordinatları `src/content/ekran.json` içinde.
+
+## Bekleme listesi
+- Form: `src/components/sections/waitlist-form.tsx`
+- Gönderim: `src/lib/waitlist/submit.ts` (zod doğrulama, bot tuzağı). Tarayıcıdan, form kodlamalı `POST` ile gider.
+- Kayıt adresi `NEXT_PUBLIC_WAITLIST_WEBHOOK_URL` (yayında `WAITLIST_WEBHOOK_URL` değişkeni). Boşsa form hata verir.
+- Reklamdan gelen ziyaretçinin UTM bilgisi (ilk geliş) oturum boyunca saklanır ve kayda eklenir.
+- Kayıt sonrası ekranda WhatsApp / X / bağlantı kopyalama ile davet (`utm_source=referral`).
+
+## Çerez onayı ve Meta Pixel
+- `NEXT_PUBLIC_META_PIXEL_ID` tanımlanınca Pixel **yalnızca kullanıcı "Kabul et" derse** yüklenir.
+- Başarılı kayıtta `Lead` olayı gönderilir (`src/lib/analytics.ts`).
+- Footer'daki "Çerez tercihin" bağlantısı onay bandını yeniden açar.

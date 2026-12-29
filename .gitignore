@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# bekleme listesi (yerel geliştirme)
+/.data
+!.env.example

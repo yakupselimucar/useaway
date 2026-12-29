@@ -1,26 +1,204 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Tasarım sistemi: "mesafe".
+ * Uzaktaki şeyler sisin içinde soluklaşır; site de öyle: gündüz sis mavisi-grisi,
+ * gece alacakaranlık. Tek sıcak renk ürünün ve kutunun turuncusu, yani tek eylem rengi.
+ */
+@theme {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-ink: #10151f;
+  --color-ink-soft: #414b5a;
+  --color-muted: #56606f;
+  --color-line: #c9d2d9;
+  --color-paper: #f7f9fa;
+  --color-haze: #e4e9ed;
+  --color-haze-deep: #d5dde3;
+  --color-dusk: #141b28;
+  --color-dusk-soft: #212b3d;
+  --color-dusk-line: #35425a;
+  --color-signal: #ff6b35;
+  --color-signal-deep: #f55a21;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* `md` ya da yan tutulan telefon. */
+@custom-variant wide {
+  @media (width >= 48rem), (orientation: landscape) and (height < 32.5rem) {
+    @slot;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* `lg` ya da yan tutulan telefon. */
+@custom-variant side {
+  @media (width >= 64rem), (orientation: landscape) and (height < 32.5rem) {
+    @slot;
+  }
+}
+
+/*
+ * Yan tutulan telefon: geniş ama çok basık ekran. Alt alta yerleşim sığmaz,
+ * bu yüzden sahneler orada da masaüstündeki gibi yan yana dizilir.
+ * En sonda durur ki ötekileri ezebilsin.
+ */
+@custom-variant short {
+  @media (orientation: landscape) and (height < 32.5rem) {
+    @slot;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[data-ton="night"] body {
+    background: var(--color-dusk);
+  }
+
+  body {
+    @apply bg-haze text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  /* Sabit ürün çubuğu altında kalmasın diye çapa hedeflerine boşluk. */
+  [id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* Tam ekran sahneler çubuğun altından başlar. */
+  [data-scene] {
+    scroll-margin-top: 0;
+  }
+}
+
+/* Yazı ölçeği */
+@utility display {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+@utility heading {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+/* Saat: rakam değişirken satır oynamasın. */
+@utility clock {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 0.82;
+}
+
+/*
+ * Sahne: uzun bölümün içinde ekrana yapışan kare. Yükseklik adım sayısından gelir;
+ * `--adim` kaydırmanın kaç tık süreceğini belirler.
+ */
+@utility scene {
+  position: relative;
+  height: calc(100lvh + var(--adim, 3) * 58svh);
+}
+
+/* Boyu `lvh`: telefon tarayıcısının alt çubuğunun arkası da dolu kalır. Yazılar `svh` içinde durur, çubuğun altına girmez. */
+@utility scene-stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+/* Hero gözden kaybolurken gün geceye döner; sıradaki sahne zaten gece başlar. */
+.nightfall {
+  opacity: 0;
+}
+
+@supports (animation-timeline: view()) {
+  .nightfall {
+    animation: nightfall linear both;
+    animation-timeline: view();
+    animation-range: exit 15% exit 95%;
+  }
+}
+
+@keyframes nightfall {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Akış, ekranın üstünden ve altından taşıp kaybolur. */
+.fade-y {
+  mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+}
+
+/*
+ * Değer kaydırıcısı: tutamak ürünün kendisi, yol bir dakika cetveli.
+ */
+.disc-range {
+  appearance: none;
+  width: 100%;
+  height: 72px;
+  background: transparent;
+  /* Parmak yukarı kayarsa sayfa kaysın, yana kayarsa tutamak. */
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.disc-range:active {
+  cursor: grabbing;
+}
+
+.disc-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 68px;
+  height: 68px;
+  border: 0;
+  border-radius: 50%;
+  background: url("/images/disk.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 8px 10px rgb(16 21 31 / 0.28));
+}
+
+.disc-range::-moz-range-thumb {
+  width: 68px;
+  height: 68px;
+  border: 0;
+  border-radius: 50%;
+  background: url("/images/disk.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 8px 10px rgb(16 21 31 / 0.28));
+}
+
+.disc-range:focus-visible {
+  outline-offset: 6px;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .nightfall {
+    animation: none;
+  }
 }
