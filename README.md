@@ -84,7 +84,8 @@ Satışın kendisi Shopier'de gerçekleşir; sitedeki Pixel yalnız Shopier'e ge
 ### Görseller
 - Fotoğraflar Google Flow (Nano Banana 3, 2K) ile üretildi. Ham dosyalar `../tasarim/site-foto/flow/v2/`; her sahnenin yatay ve dikey (telefon) kadrajı ayrı.
 - İçlerindeki ürün, `../tasarim/scripts/site_foto_urun.py` ile son tasarıma çevrilir (turuncu, gri, beyaz; yazı ve halka CAD ölçüsünde). Sonuç `../tasarim/site-foto/v3/`.
-  Ham kare değişirse önce bu betiği, sonra `site_kareleri.py … foto` çalıştır.
+  İş sahnesindeki kadın `../tasarim/scripts/site_foto_kisi.py` ile eklenir (ham kareler `../tasarim/site-foto/flow/v3/`).
+  Ham kare değişirse sırayla: `site_foto_urun.py`, `site_foto_kisi.py`, `site_kareleri.py … foto`.
 - Ürün hareketleri doğrudan 3B modelden: `../tasarim/scripts/away_site_sekans.py` (Blender) kareleri üretir,
   `../tasarim/scripts/site_kareleri.py` siteye uygun WebP'ye çevirir (`public/seq/`).
 - Telefonun ekranı görsel değil HTML: köşe koordinatları `src/content/ekran.json` içinde.
