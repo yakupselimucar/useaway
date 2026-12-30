@@ -14,16 +14,16 @@ import { BUY_ID, onSale, storeLink } from "@/lib/purchase";
 import { cn } from "@/lib/cn";
 import { WaitlistForm } from "./waitlist-form";
 
-type Props = { lang: Locale; waitlist: Dictionary["waitlist"]; sale: Dictionary["sale"]; price: Dictionary["price"]; kvkkHref: string };
+type Props = { lang: Locale; waitlist: Dictionary["waitlist"]; sale: Dictionary["sale"]; price: Dictionary["price"]; kvkkHref: string; safetyHref: string };
 
-const swatches: Record<ColorId, string> = { kil: "#c4552f", gece: "#33425f", tebesir: "#eceae5" };
+const swatches: Record<ColorId, string> = { turuncu: "#f07238", gri: "#767d84", beyaz: "#dee4e8" };
 
 /**
  * Satın alma kutusu: renk seç, fiyatı gör.
  * Shopier bağlantısı varsa ödemeye geçer, yoksa bekleme listesine yazar.
  */
-export function Buy({ lang, waitlist, sale, price, kvkkHref }: Props) {
-  const [color, setColor] = useState<ColorId>("kil");
+export function Buy({ lang, waitlist, sale, price, kvkkHref, safetyHref }: Props) {
+  const [color, setColor] = useState<ColorId>("turuncu");
   const { shipDays, colors: storeColors } = site.shopier;
   const copy = onSale ? sale : waitlist;
   const perks = onSale && shipDays ? [fmt(sale.shipping, { days: shipDays }), ...waitlist.perks] : waitlist.perks;
@@ -116,6 +116,13 @@ export function Buy({ lang, waitlist, sale, price, kvkkHref }: Props) {
               </li>
             ))}
           </ul>
+
+          <p className="mt-6 text-[15px] leading-snug text-ink-soft">
+            {waitlist.safety}{" "}
+            <a href={safetyHref} className="-my-2.5 inline-block py-2.5 text-ink underline underline-offset-2">
+              {waitlist.safetyLink}
+            </a>
+          </p>
         </div>
       </Container>
     </section>

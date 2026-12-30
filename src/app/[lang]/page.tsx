@@ -106,6 +106,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           sale={dict.sale}
           price={dict.price}
           kvkkHref={`/${lang}/${dict.legal.docs.kvkk.path}`}
+          safetyHref={`/${lang}/${dict.legal.docs.guvenlik.path}/`}
         />
         <Faq faq={dict.faq} items={faqItems} />
       </main>

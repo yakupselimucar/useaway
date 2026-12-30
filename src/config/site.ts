@@ -15,6 +15,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://useaway.co",
   foundedYear: 2026,
   email: "fromphoneaway@gmail.com",
+  /** Satıcının adı ya da unvanı ve açık adresi. KVKK metni veri sorumlusunu böyle tanıtır; boşken yalnız e-posta görünür. */
+  seller: { name: null as string | null, address: null as string | null },
   /**
    * Satış Shopier'de. Bağlantı yokken site bekleme listesi toplar; yazılınca kendiliğinden satışa geçer.
    *
@@ -23,13 +25,13 @@ export const site = {
    */
   shopier: {
     product: null as StoreUrl | null,
-    colors: { kil: null, gece: null, tebesir: null } as Record<ColorId, StoreUrl | null>,
+    colors: { turuncu: null, gri: null, beyaz: null } as Record<ColorId, StoreUrl | null>,
     /** Kargoya veriliş süresi, iş günü. Boşken sitede süre sözü verilmez. */
     shipDays: null as number | null,
   },
   social: [
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "TikTok", href: "https://tiktok.com/" },
-    { label: "YouTube", href: "https://youtube.com/" },
+    { label: "Instagram", href: "https://www.instagram.com/fromphoneaway/" },
+    { label: "TikTok", href: "https://www.tiktok.com/@fromphoneaway" },
+    { label: "X", href: "https://x.com/fromphoneaway" },
   ],
 } as const;

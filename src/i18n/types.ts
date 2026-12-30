@@ -8,7 +8,7 @@ import type { Photo } from "@/lib/images";
 
 export type Link = { label: string; href: string };
 
-export type LegalSlug = "kvkk" | "gizlilik" | "cerez";
+export type LegalSlug = "kvkk" | "gizlilik" | "cerez" | "guvenlik";
 
 export type LegalDoc = {
   /** Adres çubuğunda görünen yol (örn. "privacy"). */
@@ -21,7 +21,7 @@ export type LegalDoc = {
 /** Kaydırma sahnelerindeki tek adım: kısa bir cümle ve altına bir açıklama. */
 export type Step = { title: string; body: string };
 
-export type ColorId = "kil" | "gece" | "tebesir";
+export type ColorId = "turuncu" | "gri" | "beyaz";
 
 export type Dictionary = {
   meta: { title: string; description: string; tagline: string; ogLocale: string };
@@ -109,6 +109,9 @@ export type Dictionary = {
     title: string;
     body: string;
     perks: string[];
+    /** Satın alma kutusunun altındaki kısa güvenlik uyarısı; `safetyLink` ayrıntı sayfasına gider. */
+    safety: string;
+    safetyLink: string;
     colorLabel: string;
     colors: Record<ColorId, { name: string; alt: string }>;
     form: {
@@ -170,7 +173,13 @@ export type Dictionary = {
 
   cookie: { title: string; body: string; accept: string; reject: string; policy: string };
 
-  legal: { draftNote: string; docs: Record<LegalSlug, LegalDoc> };
+  legal: {
+    /** Sayfaların altındaki tarih; metin değişince elle güncellenir. */
+    updated: string;
+    /** Satıcı bilgisi (`site.seller`) dolunca KVKK metninin başında görünür. */
+    seller: string;
+    docs: Record<LegalSlug, LegalDoc>;
+  };
 
   notFound: { title: string; body: string; cta: string };
 };

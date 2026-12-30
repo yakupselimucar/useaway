@@ -53,6 +53,11 @@ Ortak parçalar: `use-scene-progress` (kaydırma ilerlemesi), `frame-sequence` (
 | Renkler, yazı ölçeği | `src/app/globals.css` (`@theme`) |
 | Bölümlerin sırası | `src/app/[lang]/page.tsx` |
 
+## Yasal metinler ve güvenlik
+
+Metinler iki sözlükte `legal` altında; değiştirince `legal.updated` tarihini de güncelle.
+Satıcının adı/unvanı ve adresi `src/config/site.ts` → `seller` alanına yazılınca KVKK metninde görünür (satıştan önce şart).
+
 ## Mağaza sayfaları (adresleri DEĞİŞTİRME)
 
 `/tr/uygulama-gizlilik/`, `/en/app-privacy/`, `/tr/destek/`, `/en/support/`: App Store ve Google Play bu adresleri açar.
@@ -67,7 +72,7 @@ butonlar "Satın al" olur, form yerine "Shopier'de satın al" butonu gelir.
 - **Tek ürün, renk varyasyonlu:** yalnız `product` alanını doldur. Müşteri rengi Shopier'de bir kez daha seçer, site bunu hatırlatır.
 - `shipDays`: kargoya veriliş süresi (iş günü). Boşsa sitede süre sözü verilmez.
 
-Shopier'deki fiyat, renk adları (Kil, Gece, Tebeşir), kargo ve iade koşulları siteyle aynı olmalı.
+Shopier'deki fiyat, renk adları (Turuncu, Gri, Beyaz), kargo ve iade koşulları siteyle aynı olmalı.
 Satışın kendisi Shopier'de gerçekleşir; sitedeki Pixel yalnız Shopier'e geçişi (`InitiateCheckout`) görür.
 
 ## Diller (TR / EN)
@@ -77,8 +82,9 @@ Satışın kendisi Shopier'de gerçekleşir; sitedeki Pixel yalnız Shopier'e ge
 - İngilizce yasal sayfa adresleri: `/en/data-protection/`, `/en/privacy/`, `/en/cookies/`.
 
 ### Görseller
-- Fotoğraflar Google Flow (Nano Banana 3, 2K) ile, final 50×15 mm ürün render'ı referans verilerek üretildi.
-  Ham dosyalar `../tasarim/site-foto/flow/v2/`. Her sahnenin yatay ve dikey (telefon) kadrajı ayrı.
+- Fotoğraflar Google Flow (Nano Banana 3, 2K) ile üretildi. Ham dosyalar `../tasarim/site-foto/flow/v2/`; her sahnenin yatay ve dikey (telefon) kadrajı ayrı.
+- İçlerindeki ürün, `../tasarim/scripts/site_foto_urun.py` ile son tasarıma çevrilir (turuncu, gri, beyaz; yazı ve halka CAD ölçüsünde). Sonuç `../tasarim/site-foto/v3/`.
+  Ham kare değişirse önce bu betiği, sonra `site_kareleri.py … foto` çalıştır.
 - Ürün hareketleri doğrudan 3B modelden: `../tasarim/scripts/away_site_sekans.py` (Blender) kareleri üretir,
   `../tasarim/scripts/site_kareleri.py` siteye uygun WebP'ye çevirir (`public/seq/`).
 - Telefonun ekranı görsel değil HTML: köşe koordinatları `src/content/ekran.json` içinde.

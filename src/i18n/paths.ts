@@ -16,6 +16,7 @@ const PAIRS: ReadonlyArray<Record<Locale, string>> = [
   { tr: "kvkk", en: "data-protection" },
   { tr: "gizlilik", en: "privacy" },
   { tr: "cerez", en: "cookies" },
+  { tr: "guvenlik", en: "safety" },
   ...Object.values(APP_PAGES),
 ];
 

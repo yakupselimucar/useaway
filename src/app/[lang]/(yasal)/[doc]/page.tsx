@@ -34,7 +34,7 @@ async function findPage(slug: string) {
   const dict = await getCurrentDictionary();
   const doc = Object.values(dict.legal.docs).find((d) => d.path === slug);
   if (!doc) notFound();
-  return { kind: "legal" as const, doc, draftNote: dict.legal.draftNote, title: doc.title, alternates: { canonical: `/${lang}/${doc.path}` } };
+  return { kind: "legal" as const, doc, legal: dict.legal, title: doc.title, alternates: { canonical: `/${lang}/${doc.path}` } };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ doc: string }> }): Promise<Metadata> {
@@ -44,5 +44,5 @@ export async function generateMetadata({ params }: { params: Promise<{ doc: stri
 
 export default async function Page({ params }: { params: Promise<{ doc: string }> }) {
   const page = await findPage((await params).doc);
-  return page.kind === "app" ? <MarkdownPage source={page.source} /> : <LegalDocument doc={page.doc} draftNote={page.draftNote} />;
+  return page.kind === "app" ? <MarkdownPage source={page.source} /> : <LegalDocument doc={page.doc} legal={page.legal} />;
 }

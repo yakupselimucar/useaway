@@ -33,7 +33,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
           }}
         />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, width: 640 }}>
-          <svg viewBox={LOGO_VIEWBOX} width={184} height={57}>
+          <svg viewBox={LOGO_VIEWBOX} width={184} height={55}>
             <path d={LOGO_PATH} fill="white" fillRule="evenodd" />
           </svg>
           <div style={{ display: "flex", fontSize: 54, lineHeight: 1.08, letterSpacing: -2 }}>{dict.meta.tagline}</div>

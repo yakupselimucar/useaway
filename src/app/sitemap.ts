@@ -4,8 +4,8 @@ import { locales } from "@/i18n/config";
 import { APP_PAGES, pageHref } from "@/i18n/paths";
 
 const legalPaths: Record<(typeof locales)[number], string[]> = {
-  tr: ["kvkk", "gizlilik", "cerez"],
-  en: ["data-protection", "privacy", "cookies"],
+  tr: ["kvkk", "gizlilik", "cerez", "guvenlik"],
+  en: ["data-protection", "privacy", "cookies", "safety"],
 };
 
 /** Her dil için ana sayfa ve yasal sayfalar; ana sayfalar birbirine hreflang ile bağlı. */
