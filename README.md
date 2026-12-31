@@ -61,6 +61,7 @@ Satıcının adı/unvanı ve adresi `src/config/site.ts` → `seller` alanına y
 ## Mağaza sayfaları (adresleri DEĞİŞTİRME)
 
 `/tr/uygulama-gizlilik/`, `/en/app-privacy/`, `/tr/destek/`, `/en/support/`: App Store ve Google Play bu adresleri açar.
+`/basla/`: kutudaki karekod bunu açar; `public/basla/index.html` ziyaretçiyi diline göre `/tr/basla/` ya da `/en/start/` sayfasına götürür.
 Metinler `src/content/pages/*.md`, adres listesi `src/i18n/paths.ts`. Metin uygulamanın davranışını anlatır; uygulama değişmeden değiştirme.
 
 ## Satışı açmak (Shopier)

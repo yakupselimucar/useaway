@@ -1,12 +1,14 @@
 import type { Locale } from "./config";
 
 /**
- * Mağazalara verilen sayfalar. Bu adresler DEĞİŞMEMELİ: App Store ve Google Play bunları açar.
+ * Mağazalara verilen sayfalar ve kutudaki karekodun açtığı başlangıç sayfası.
+ * Bu adresler DEĞİŞMEMELİ: App Store, Google Play ve basılı kutular bunları açar.
  * Metinleri `src/content/pages/<adres>.md` içinde.
  */
 export const APP_PAGES = {
   appPrivacy: { id: "appPrivacy", tr: "uygulama-gizlilik", en: "app-privacy" },
   support: { id: "support", tr: "destek", en: "support" },
+  start: { id: "start", tr: "basla", en: "start" },
 } as const;
 
 export type AppPageId = keyof typeof APP_PAGES;

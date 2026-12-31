@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Away'e başla | away</title>
+<meta name="description" content="Uygulamayı indir, izni ver, telefonunu Away'e yaklaştır.">
+<link rel="canonical" href="https://useaway.co/tr/basla/">
+<meta property="og:title" content="Away'e başla | away">
+<meta property="og:url" content="https://useaway.co/basla/">
+<meta property="og:image" content="https://useaway.co/og/tr.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Kutudaki karekod bu adresi açar. Dil: önce ziyaretçinin seçimi (çerez), yoksa tarayıcı dili. UTM ve # kısmı korunur.
+  (function () {
+    var saved = (document.cookie.match(/(?:^|; )NEXT_LOCALE=(tr|en)/) || [])[1];
+    var lang = saved;
+    var list = navigator.languages || [navigator.language || ""];
+    for (var i = 0; !lang && i < list.length; i++) {
+      var tag = String(list[i]).toLowerCase().split("-")[0];
+      if (tag === "tr" || tag === "en") lang = tag;
+    }
+    if (!lang) lang = list[0] ? "en" : "tr";
+    location.replace((lang === "tr" ? "/tr/basla/" : "/en/start/") + location.search + location.hash);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/tr/basla/"></noscript>
+<style>body{margin:0;background:#e4e9ed}</style>
+</head>
+<body><noscript><a href="/tr/basla/">Türkçe</a> <a href="/en/start/">English</a></noscript></body>
+</html>

@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
+import { ButtonLink } from "@/components/ui/button";
 
 /** `**kalın**`, `[bağlantı](adres)` ve e-posta adresleri. */
 const INLINE = /\*\*(.+?)\*\*|\[(.+?)\]\((.+?)\)|([\w.+-]+@[\w-]+\.[a-z]{2,})/g;
+/** Yalnız bağlantılardan oluşan satır: buton olarak basılır. */
+const BUTTONS = /^(\[[^\]]+\]\([^)]+\)\s*)+$/;
+const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 const linkClass = "text-ink underline underline-offset-2 break-words";
 
 function inline(text: string): ReactNode[] {
@@ -21,7 +25,7 @@ function inline(text: string): ReactNode[] {
 
 /**
  * Mağaza sayfalarının metni. Metin dosyadan aynen basılır; yalnız kullanılan biçimler desteklenir:
- * `#`, `##`, `###`, `-` listesi ve paragraf.
+ * `#`, `##`, `###`, `-` listesi, paragraf ve yalnız bağlantılardan oluşan buton satırı.
  */
 export function MarkdownPage({ source }: { source: string }) {
   const blocks = source.trim().split(/\n{2,}/);
@@ -37,6 +41,14 @@ export function MarkdownPage({ source }: { source: string }) {
             <ul key={i} className="mt-4 list-disc space-y-2 pl-5">
               {block.split("\n").map((line) => <li key={line}>{inline(line.slice(2))}</li>)}
             </ul>
+          );
+        if (BUTTONS.test(block))
+          return (
+            <p key={i} className="mt-6 flex flex-wrap gap-3">
+              {[...block.matchAll(LINK)].map(([, label, href]) => (
+                <ButtonLink key={href} href={href} variant="dark" size="lg">{label}</ButtonLink>
+              ))}
+            </p>
           );
         return <p key={i} className="mt-4 leading-relaxed">{inline(block)}</p>;
       })}
