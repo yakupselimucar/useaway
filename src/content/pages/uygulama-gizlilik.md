@@ -1,6 +1,6 @@
 # Away Uygulaması Gizlilik Politikası
 
-Yürürlük tarihi: 22 Aralık 2026
+Yürürlük tarihi: 31 Aralık 2026
 
 Bu politika Away uygulaması içindir. Bu web sitesinin politikası ayrıdır: [site gizlilik politikası](/tr/gizlilik/).
 
@@ -12,7 +12,7 @@ Uygulamanın çalışması için şu bilgiler yalnızca senin telefonunda saklan
 
 - Oluşturduğun modlar, rutinler ve ayarlar
 - Oturum geçmişin (başlangıç ve bitiş saatleri); istatistikler bundan hesaplanır
-- Eşleştirdiğin Away cihazının kimliği; oturumun yalnızca kendi cihazınla bitmesi için
+- Eşleştirdiğin Away cihazının kimliği ve rengi; kimlik, oturumun yalnızca kendi cihazınla bitmesi için, renk ise cihazını uygulamada olduğu gibi göstermek için
 
 Bu bilgiler telefonundan çıkmaz, bize ya da başka birine ulaşmaz. Uygulamayı sildiğinde hepsi silinir.
 
@@ -26,7 +26,7 @@ Android'de Away, seçtiğin uygulamaları ve siteleri oturum boyunca kapatmak i�
 
 ## Away cihazı
 
-Away cihazına dokunduğunda telefon yalnızca cihazın kimliğini okur. Bu okuma telefonunda gerçekleşir ve hiçbir yere gönderilmez.
+Away cihazına dokunduğunda telefon yalnızca cihazın kimliğini ve rengini okur. Bu okuma telefonunda gerçekleşir ve hiçbir yere gönderilmez.
 
 ## Çocuklar
 

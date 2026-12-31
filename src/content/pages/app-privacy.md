@@ -1,6 +1,6 @@
 # Away App Privacy Policy
 
-Effective: December 22, 2026
+Effective: December 31, 2026
 
 This policy covers the Away app. This website has its own: [website privacy policy](/en/privacy/).
 
@@ -12,7 +12,7 @@ To work, the app keeps the following only on your phone:
 
 - The modes, routines and settings you create
 - Your session history (start and end times), from which your statistics are calculated
-- The identifier of the Away device you paired, so a session ends only with your own device
+- The identifier and color of the Away device you paired: the identifier so a session ends only with your own device, the color so the app shows your device as it is
 
 None of this leaves your phone or reaches us or anyone else. Deleting the app deletes all of it.
 
@@ -26,7 +26,7 @@ On Android, Away uses the Accessibility service (AccessibilityService API) to cl
 
 ## The Away device
 
-When you tap your Away device, your phone reads only the device's identifier. This happens on your phone and is never sent anywhere.
+When you tap your Away device, your phone reads only the device's identifier and color. This happens on your phone and is never sent anywhere.
 
 ## Children
 
