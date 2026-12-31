@@ -11,8 +11,16 @@
 <meta property="og:image" content="https://useaway.co/og/tr.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>
-  // Kutudaki karekod bu adresi açar. Dil: önce ziyaretçinin seçimi (çerez), yoksa tarayıcı dili. UTM ve # kısmı korunur.
+  // Kutudaki karekod bu adresi açar. Telefon doğrudan kendi mağazasına gider.
+  // Diğer cihazlar iki mağazayı da gösteren sayfayı görür. Dil: önce ziyaretçinin seçimi (çerez), yoksa tarayıcı dili.
   (function () {
+    var agent = navigator.userAgent;
+    var store = /iPhone|iPod/.test(agent)
+      ? "https://apps.apple.com/tr/app/id6850124608"
+      : /Android/.test(agent)
+        ? "https://play.google.com/store/apps/details?id=com.ffy.away"
+        : null;
+    if (store) return location.replace(store);
     var saved = (document.cookie.match(/(?:^|; )NEXT_LOCALE=(tr|en)/) || [])[1];
     var lang = saved;
     var list = navigator.languages || [navigator.language || ""];
