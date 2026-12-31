@@ -270,6 +270,10 @@ export const en: Dictionary = {
         a: `Yes. One ${n} works with as many phones as you like, iPhone and Android together. Everyone picks their own list of apps.`,
       },
       { q: "Is there a subscription or any extra fee?", a: `No. You buy ${n} once. The app is free and includes every feature.` },
+      {
+        q: "How is it made, and how heavy is it?",
+        a: `The ${n} disc is 3D printed. You may see fine layer lines on the surface, and the shade and texture may differ slightly from the images. It weighs more than 30 grams.`,
+      },
     ],
     shipping: {
       q: "When will I get it?",

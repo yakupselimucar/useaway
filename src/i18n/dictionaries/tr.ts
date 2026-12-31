@@ -275,6 +275,10 @@ export const tr: Dictionary = {
         q: "Abonelik ya da ek ücret var mı?",
         a: `Yok. ${n}’i bir kez alırsın, uygulama ücretsizdir ve bütün özellikleri içerir.`,
       },
+      {
+        q: "Nasıl üretiliyor, ne kadar ağır?",
+        a: `${n} diski 3D yazıcı ile üretilir. Yüzeyinde ince katman çizgileri görülebilir; renk tonu ve dokuda görsellere göre küçük farklar olabilir. Ağırlığı 30 gramın üzerindedir.`,
+      },
     ],
     shipping: {
       q: "Ne zaman elimde olur?",
