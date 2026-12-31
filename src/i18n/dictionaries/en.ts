@@ -81,17 +81,26 @@ export const en: Dictionary = {
       { title: "The feed is closed.", body: "The apps you chose won’t open. Calls, messages and maps keep working." },
       { title: "The phone goes with you. The key stays here.", body: `To unlock, you have to come back to ${n} and tap again. Those few steps are enough to stop “just a quick look”.` },
     ],
-    screen: {
-      time: "00:38",
-      notifications: [
-        { app: "Short video", text: "18 new videos for you" },
-        { app: "Social", text: "Emma posted a new story" },
-        { app: "Shopping", text: "An item in your cart is on sale" },
-      ],
-      locked: `You’re ${n}.`,
-      lockedNote: "6 apps locked",
-      openLabel: "Still open",
-      open: ["Calls", "Messages", "Maps", "Music"],
+    app: {
+      time: "22:14",
+      wordmark: "away",
+      name: "AWAY",
+      streak: 4,
+      streakLabel: "day streak",
+      today: "TODAY",
+      duration: [["1", "h"], ["25", "min"]],
+      awayToday: "away from your phone",
+      hold: "HOLD",
+      mode: "Work",
+      modeSummary: "Blocks · 12 apps, 4 sites",
+      focusing: "Focusing",
+      locked: "Locked",
+      started: "Started at 22:14",
+      endHint: "Hold your phone near to end",
+      end: "Hold your phone near Away to end",
+      emergency: "Emergency exit · 5/5 left",
+      tabs: ["Away", "Routines", "Stats", "Settings"],
+      sheet: { title: "Ready to Scan", prompt: "Hold your iPhone near Away to start.", done: "Away is ready.", cancel: "Cancel" },
     },
   },
 
@@ -296,7 +305,7 @@ export const en: Dictionary = {
 
   legal: {
     updated: "Last updated: 30 December 2026",
-    seller: "Data controller: {name}, {address}.",
+    seller: "Data controller and seller: {seller}.",
     docs: {
       kvkk: {
         path: "data-protection",

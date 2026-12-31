@@ -80,17 +80,26 @@ export const tr: Dictionary = {
       { title: "Akış kapandı.", body: "Seçtiğin uygulamalar açılmaz. Aramalar, mesajlar ve haritan çalışmaya devam eder." },
       { title: "Telefon seninle, anahtar burada.", body: `Kilidi açmak için ${n}’e geri gelip yeniden dokundurman gerekir. O birkaç adım, “bir bakayım”ı durdurur.` },
     ],
-    screen: {
-      time: "00.38",
-      notifications: [
-        { app: "Kısa video", text: "Senin için 18 yeni video var" },
-        { app: "Sosyal medya", text: "Elif yeni bir hikâye paylaştı" },
-        { app: "Alışveriş", text: "Sepetindeki ürün indirimde" },
-      ],
-      locked: `${n}’desin.`,
-      lockedNote: "6 uygulama kilitli",
-      openLabel: "Açık kalanlar",
-      open: ["Aramalar", "Mesajlar", "Harita", "Müzik"],
+    app: {
+      time: "22:14",
+      wordmark: "away",
+      name: "AWAY",
+      streak: 4,
+      streakLabel: "günlük seri",
+      today: "BUGÜN",
+      duration: [["1", "sa"], ["25", "dk"]],
+      awayToday: "telefondan uzaktaydın",
+      hold: "BASILI TUT",
+      mode: "Çalışma",
+      modeSummary: "Engeller · 12 uygulama, 4 site",
+      focusing: "Odaktasın",
+      locked: "Kilitli",
+      started: "Başlangıç 22:14",
+      endHint: "Bitirmek için telefonu yaklaştır",
+      end: "Bitirmek için telefonu Away’e yaklaştır",
+      emergency: "Acil çıkış · 5/5 hak",
+      tabs: ["Away", "Rutinler", "İstatistik", "Ayarlar"],
+      sheet: { title: "Okumaya Hazır", prompt: "Başlamak için iPhone’unu Away’e yaklaştır.", done: "Away hazır.", cancel: "Vazgeç" },
     },
   },
 
@@ -301,7 +310,7 @@ export const tr: Dictionary = {
 
   legal: {
     updated: "Son güncelleme: 30 Aralık 2026",
-    seller: "Veri sorumlusu: {name}, {address}.",
+    seller: "Veri sorumlusu ve satıcı: {seller}.",
     docs: {
       kvkk: {
         path: "kvkk",

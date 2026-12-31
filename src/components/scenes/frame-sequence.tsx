@@ -2,24 +2,29 @@
 
 import { useEffect, useEffectEvent, useImperativeHandle, useRef, type Ref } from "react";
 import { cn } from "@/lib/cn";
+import { Frames, pad, prefersStill } from "@/lib/frames";
+import { follow, type Follower } from "@/lib/motion";
 
 export type SequenceHandle = {
   /** Gösterilmek istenen kare; oynatıcı oraya yumuşakça gider. */
   seek: (frame: number) => void;
 };
 
+/** Kare kaydırmayı bu sürede (ms) yakalar. Süreye bağlıdır: 60 ve 120 Hz ekranda aynı hızda akar. */
+const SMOOTH = 130;
+/** Sekme arkadan dönünce hareket sıçramasın diye bir karenin sayılan en uzun süresi (ms). */
+const LONGEST = 100;
+
 type Props = {
   ref: Ref<SequenceHandle>;
   /** `public/seq/<name>/{b,k}/NNN.webp` */
-  name: "dokun" | "tur";
+  name: "tur";
   frames: number;
   /** Hareket azaltılmışsa yalnız bu kareler gösterilir. */
   poses: readonly number[];
   onFrame?: (frame: number) => void;
   className?: string;
 };
-
-const file = (name: string, size: "b" | "k", i: number) => `/seq/${name}/${size}/${String(i).padStart(3, "0")}.webp`;
 
 /**
  * Blender'dan çıkan kareleri kaydırmaya bağlı oynatır.
@@ -48,92 +53,59 @@ export function FrameSequence({ ref, name, frames, poses, onFrame, className }: 
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    const still = reduced || saver;
+    const still = prefersStill();
     const size = window.innerWidth * Math.min(window.devicePixelRatio, 2) > 1100 ? "b" : "k";
     const stops = getPoses();
-    const images = new Map<number, HTMLImageElement>();
-    let current = target.current;
+    const at: Follower = { value: target.current, velocity: 0 };
     let drawn = -1;
     let raf = 0;
-    let stopped = false;
-
-    const nearest = (want: number) => {
-      let best = -1;
-      for (const i of images.keys()) if (best < 0 || Math.abs(i - want) < Math.abs(best - want)) best = i;
-      return best;
-    };
+    let last = 0;
 
     const draw = () => {
-      const want = Math.round(current);
-      const i = nearest(want);
-      const img = images.get(i);
-      if (!img || i === drawn) return;
-      if (canvas.width !== img.naturalWidth) {
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
+      const found = images.nearest(Math.round(at.value));
+      if (!found || found.index === drawn) return;
+      const { index, image } = found;
+      if (canvas.width !== image.naturalWidth) {
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
       }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0);
-      drawn = i;
-      notify(i);
+      ctx.drawImage(image, 0, 0);
+      drawn = index;
+      notify(index);
     };
 
-    const tick = () => {
+    const tick = (time: number) => {
       raf = 0;
+      const goal = target.current;
       if (still) {
-        const goal = target.current;
-        current = stops.reduce((a, b) => (Math.abs(b - goal) < Math.abs(a - goal) ? b : a), stops[0] ?? 0);
+        at.value = stops.reduce((a, b) => (Math.abs(b - goal) < Math.abs(a - goal) ? b : a), stops[0] ?? 0);
         draw();
         return;
       }
-      const gap = target.current - current;
-      current = Math.abs(gap) < 0.05 ? target.current : current + gap * 0.16;
+      const dt = last ? Math.min(LONGEST, time - last) : 1000 / 60;
+      const done = follow(at, goal, dt, SMOOTH);
       draw();
-      if (current !== target.current) raf = requestAnimationFrame(tick);
+      last = done ? 0 : time;
+      if (!done) raf = requestAnimationFrame(tick);
     };
     kick.current = () => {
       if (!raf) raf = requestAnimationFrame(tick);
     };
-
-    const load = async (i: number) => {
-      const img = new Image();
-      img.src = file(name, size, i);
-      try {
-        await img.decode();
-      } catch {
-        return; // Tek kare inmezse komşusu gösterilir.
-      }
-      if (stopped) return;
-      images.set(i, img);
-      kick.current();
-    };
-
-    const start = async () => {
-      await Promise.all(stops.map(load));
-      if (still) return;
-      const rest = Array.from({ length: frames }, (_, i) => i).filter((i) => !stops.includes(i));
-      // Önce seyrek, sonra araları: hızlı kaydıran biri de akıcı bir hareket görür.
-      const order = [...rest.filter((i) => i % 4 === 0), ...rest.filter((i) => i % 4 === 2), ...rest.filter((i) => i % 2 === 1)];
-      const worker = async () => {
-        for (let i = order.shift(); i !== undefined && !stopped; i = order.shift()) await load(i);
-      };
-      await Promise.all(Array.from({ length: 6 }, worker));
-    };
+    const images = new Frames((i) => `/seq/${name}/${size}/${pad(i)}.webp`, () => kick.current());
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
-        void start();
+        void images.load(Array.from({ length: frames }, (_, i) => i), stops, still);
       },
       { rootMargin: "150% 0px" },
     );
     observer.observe(canvas);
 
     return () => {
-      stopped = true;
+      images.stop();
       observer.disconnect();
       cancelAnimationFrame(raf);
       kick.current = () => {};

@@ -70,13 +70,29 @@ export type Dictionary = {
   tap: {
     label: string;
     steps: Step[];
-    screen: {
+    /** Telefondaki uygulama ekranı. Metinler uygulamanın kendi kataloglarından (`src/i18n/locales`) aynen alınır. */
+    app: {
       time: string;
-      notifications: { app: string; text: string }[];
+      wordmark: string;
+      name: string;
+      streak: number;
+      streakLabel: string;
+      today: string;
+      /** Sayı ve birim çiftleri: 1 sa 25 dk. */
+      duration: [string, string][];
+      awayToday: string;
+      hold: string;
+      mode: string;
+      modeSummary: string;
+      focusing: string;
       locked: string;
-      lockedNote: string;
-      openLabel: string;
-      open: string[];
+      started: string;
+      endHint: string;
+      end: string;
+      emergency: string;
+      tabs: [string, string, string, string];
+      /** iOS'un NFC penceresi. */
+      sheet: { title: string; prompt: string; done: string; cancel: string };
     };
   };
 

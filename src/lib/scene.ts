@@ -22,6 +22,16 @@ export function interpolate(p: number, stops: Stops): number {
   return last[1];
 }
 
+/** `interpolate` gibi, ama her durağa yavaşlayarak varır ve yavaşça kalkar; duraklarda hareket birden kesilmez. */
+export function glide(p: number, stops: Stops): number {
+  const i = stops.findIndex(([at]) => p < at);
+  const a = stops[i - 1];
+  const b = stops[i];
+  if (!a || !b) return interpolate(p, stops);
+  const t = (p - a[0]) / (b[0] - a[0] || 1);
+  return a[1] + (b[1] - a[1]) * t * t * (3 - 2 * t);
+}
+
 /** 1334 -> "22.14" (Türkçe) ya da "22:14" (İngilizce). Gece yarısını aşan değerler başa döner. */
 export function formatClock(minutes: number, separator: string): string {
   const m = ((Math.round(minutes) % 1440) + 1440) % 1440;
@@ -34,19 +44,14 @@ export function parseClock(text: string): number {
   return Number(h) * 60 + Number(m);
 }
 
-export type Quad = readonly (readonly [number, number])[];
+export type Point = readonly [number, number];
+export type Quad = readonly [Point, Point, Point, Point];
 
-/**
- * `w`×`h` boyutundaki bir öğeyi dört köşesinden ekrandaki dörtgene oturtan CSS matrisi.
- * Telefonun ekranı bu sayede gerçek HTML olarak kalıyor: metni çevrilebiliyor ve keskin.
- */
-export function quadToMatrix(w: number, h: number, q: Quad): string {
-  const [a, b, c, d] = q;
-  if (!a || !b || !c || !d) return "none";
-  const [x0, y0] = a;
-  const [x1, y1] = b;
-  const [x2, y2] = c;
-  const [x3, y3] = d;
+/** 3×3 perspektif matrisi, satır satır. */
+export type Matrix = readonly [number, number, number, number, number, number, number, number, number];
+
+/** Birim kareyi (sol üst, sağ üst, sağ alt, sol alt) verilen dörtgene oturtan matris. */
+export function squareToQuad([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: Quad): Matrix {
   const dx1 = x1 - x2;
   const dx2 = x3 - x2;
   const dx3 = x0 - x1 + x2 - x3;
@@ -55,12 +60,25 @@ export function quadToMatrix(w: number, h: number, q: Quad): string {
   const dy3 = y0 - y1 + y2 - y3;
   const det = dx1 * dy2 - dx2 * dy1;
   const g = (dx3 * dy2 - dx2 * dy3) / det;
-  const k = (dx1 * dy3 - dx3 * dy1) / det;
-  const m = [
-    (x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w,
-    (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h,
-    0, 0, 1, 0,
-    x0, y0, 0, 1,
-  ];
-  return `matrix3d(${m.map((v) => v.toFixed(7)).join(",")})`;
+  const h = (dx1 * dy3 - dx3 * dy1) / det;
+  return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1];
+}
+
+export function multiply(a: Matrix, b: Matrix): Matrix {
+  const at = (r: number, c: number) => (a[r * 3] ?? 0) * (b[c] ?? 0) + (a[r * 3 + 1] ?? 0) * (b[c + 3] ?? 0) + (a[r * 3 + 2] ?? 0) * (b[c + 6] ?? 0);
+  return [at(0, 0), at(0, 1), at(0, 2), at(1, 0), at(1, 1), at(1, 2), at(2, 0), at(2, 1), at(2, 2)];
+}
+
+/** Ters matris (ölçeği önemsizdir, perspektifte sadeleşir). */
+export function invert([a, b, c, d, e, f, g, h, i]: Matrix): Matrix {
+  return [e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d];
+}
+
+export const scaling = (x: number, y: number): Matrix => [x, 0, 0, 0, y, 0, 0, 0, 1];
+export const placing = (x: number, y: number, w: number, h: number): Matrix => [w, 0, x, 0, h, y, 0, 0, 1];
+
+/** CSS `matrix3d`; öğenin `transform-origin` değeri sol üst olmalı. */
+export function toCss([a, b, c, d, e, f, g, h, i]: Matrix): string {
+  const m = [a, d, 0, g, b, e, 0, h, 0, 0, 1, 0, c, f, 0, i];
+  return `matrix3d(${m.map((v) => (v / i).toFixed(8)).join(",")})`;
 }

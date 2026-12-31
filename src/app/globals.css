@@ -148,6 +148,17 @@
   mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
 }
 
+/* Uygulama ekranındaki sayaç: nokta dakikada bir tur atar. */
+.app-orbit {
+  animation: app-orbit 60s linear infinite;
+}
+
+@keyframes app-orbit {
+  to {
+    rotate: 1turn;
+  }
+}
+
 /*
  * Değer kaydırıcısı: tutamak ürünün kendisi, yol bir dakika cetveli.
  */

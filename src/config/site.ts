@@ -15,8 +15,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://useaway.co",
   foundedYear: 2026,
   email: "fromphoneaway@gmail.com",
-  /** Satıcının adı ya da unvanı ve açık adresi. KVKK metni veri sorumlusunu böyle tanıtır; boşken yalnız e-posta görünür. */
-  seller: { name: null as string | null, address: null as string | null },
+  /** Satıcının adı ya da unvanı ve açık adresi. KVKK metni veri sorumlusunu böyle tanıtır; adres boşken yalnız ad görünür. */
+  seller: { name: "Yakup Selim Uçar" as string | null, address: null as string | null },
   /**
    * Satış Shopier'de. Bağlantı yokken site bekleme listesi toplar; yazılınca kendiliğinden satışa geçer.
    *
@@ -24,7 +24,7 @@ export const site = {
    * - Her renk için ayrı ürün açtıysan `colors` alanlarını doldur; müşteri seçtiği rengin sayfasına gider.
    */
   shopier: {
-    product: null as StoreUrl | null,
+    product: "https://www.shopier.com/useaway/54882723" as StoreUrl | null,
     colors: { turuncu: null, gri: null, beyaz: null } as Record<ColorId, StoreUrl | null>,
     /** Kargoya veriliş süresi, iş günü. Boşken sitede süre sözü verilmez. */
     shipDays: null as number | null,

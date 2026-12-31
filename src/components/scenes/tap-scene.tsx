@@ -1,73 +1,79 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import corners from "@/content/ekran.json";
+import { AppScreen, SCREEN, type AppScreenHandle } from "@/components/app/app-screen";
 import type { Dictionary } from "@/i18n/types";
-import { interpolate, quadToMatrix, type Quad, type Stops } from "@/lib/scene";
+import { AppMotion, type AppPhase, type AppStage } from "@/lib/app-motion";
 import { cn } from "@/lib/cn";
-import { FrameSequence, type SequenceHandle } from "./frame-sequence";
-import { PhoneScreen, SCREEN } from "./phone-screen";
+import { prefersStill } from "@/lib/frames";
+import { easeInOutSine, follow, type Follower } from "@/lib/motion";
+import { glide, type Stops } from "@/lib/scene";
+import { PhoneFilm, type PhoneFilmHandle } from "./phone-film";
 import { Steps } from "./steps";
 import { Ticks } from "./ticks";
+import { useFrameLoop } from "./use-frame-loop";
 import { useSceneProgress } from "./use-scene-progress";
 
-/** Telefonun cihaza değdiği kare; kilit tam bu karede devreye girer. */
-const TOUCH = corners.temas;
-const LAST = corners.kareler.length - 1;
-const POSES = [0, TOUCH, LAST] as const;
-
-/** Kaydırma -> kare. Aynı kareyi gösteren aralıklar, okumak için beklenen yerler. */
+/** Kaydırma -> telefonun yolu (bkz. `phone-film.tsx`). Aynı değerli iki durak, okumak için beklenen yer. */
 const TIMELINE: Stops = [
-  [0, 0],
-  [0.1, 15],
-  [0.28, 15],
-  [0.4, TOUCH],
-  [0.68, TOUCH],
-  [0.92, LAST],
+  [0.02, 0],
+  [0.2, 1],
+  [0.4, 1],
+  [0.55, 2],
+  [0.71, 2],
+  [0.88, 3],
 ];
+
+/** Telefon kaydırmayı bu sürede (ms) yakalar: tekerleğin tıkları tek bir harekete dönüşür, gecikme hissedilmez. */
+const SMOOTH = 130;
+/** Bu noktadan sonra telefon away'e değmiş sayılır; sayfa o anda geceden gündüze döner. */
+const TOUCH = 1.97;
+/** Telefon izleyene dönünce ekrandaki cihaza basılı tutulur. */
+const FACING = 0.97;
+/** Uygulamadaki süzülme: 2,6 saniyede bir yön değiştiren 6 px'lik salınım. */
+const FLOAT = { half: 2600, px: 6 } as const;
 
 type Props = { tap: Dictionary["tap"] };
 
 export function TapScene({ tap }: Props) {
   const root = useRef<HTMLElement>(null);
-  const box = useRef<HTMLDivElement>(null);
-  const phone = useRef<HTMLDivElement>(null);
-  const player = useRef<SequenceHandle>(null);
-  const drawn = useRef<number | null>(null);
+  const film = useRef<PhoneFilmHandle>(null);
+  const screen = useRef<AppScreenHandle>(null);
+  const goal = useRef(0);
+  const path = useRef<Follower>({ value: 0, velocity: 0 });
+  const motion = useRef<AppMotion>(null);
+  const still = useRef(false);
   const [step, setStep] = useState(0);
   const [locked, setLocked] = useState(false);
+  const [phase, setPhase] = useState<AppPhase>("idle");
+
+  useEffect(() => {
+    still.current = prefersStill();
+    motion.current = new AppMotion(setPhase, still.current);
+  }, []);
 
   useSceneProgress(root, (p) => {
-    player.current?.seek(interpolate(p, TIMELINE));
-    setStep(p < 0.36 ? 0 : p < 0.72 ? 1 : 2);
+    goal.current = glide(p, TIMELINE);
+    setStep(p < 0.47 ? 0 : p < 0.77 ? 1 : 2);
   });
 
-  /** Ekranı, çizilen karedeki telefonun dört köşesine oturtur. */
-  const place = (i: number) => {
-    drawn.current = i;
-    const size = box.current?.clientWidth ?? 0;
-    const quad = corners.kareler[i] as unknown as Quad | undefined;
-    if (phone.current && quad && size) {
-      phone.current.style.transform = quadToMatrix(SCREEN.w, SCREEN.h, quad.map(([x, y]) => [x * size, y * size] as const));
-      phone.current.style.visibility = "visible";
-    }
-  };
+  useFrameLoop(root, (now, dt) => {
+    const app = motion.current;
+    if (!app) return;
+    const at = path.current;
+    if (still.current) at.value = Math.round(goal.current);
+    else follow(at, goal.current, dt, SMOOTH);
 
-  /** Kareyle ekranın köşeleri aynı anda güncellenir; ekran telefondan kaymaz. */
-  const onFrame = (i: number) => {
-    place(i);
-    setLocked(i >= TOUCH);
-  };
+    const stage: AppStage = at.value >= TOUCH ? "session" : at.value >= FACING ? "hold" : "idle";
+    app.to(stage, now);
+    app.tick(now);
+    setLocked(stage === "session");
 
-  // Telefon döndürülünce kare değişmez ama kutunun boyu değişir; ekran yeniden oturtulur.
-  useEffect(() => {
-    if (!box.current) return;
-    const observer = new ResizeObserver(() => {
-      if (drawn.current !== null) place(drawn.current);
-    });
-    observer.observe(box.current);
-    return () => observer.disconnect();
-  }, []);
+    const turn = (now / FLOAT.half) % 2;
+    const drift = still.current ? 0 : (easeInOutSine(turn < 1 ? turn : 2 - turn) - 0.5) * FLOAT.px;
+    screen.current?.draw(app, drift);
+    film.current?.draw(at.value);
+  });
 
   return (
     <section
@@ -77,17 +83,13 @@ export function TapScene({ tap }: Props) {
       data-tone={locked ? "day" : "night"}
       aria-label={tap.label}
       className={cn("scene transition-colors duration-700 ease-out-soft", locked ? "bg-haze text-ink" : "bg-dusk text-haze")}
-      style={{ "--adim": 4 } as CSSProperties}
+      style={{ "--adim": 5 } as CSSProperties}
     >
       <div className="scene-stage">
-        <div
-          ref={box}
-          className="absolute bottom-0 left-1/2 aspect-square h-[min(80svh,calc(100svh-155px))] -translate-x-1/2 overflow-hidden side:left-[66%] side:h-svh"
-        >
-          <FrameSequence ref={player} name="dokun" frames={LAST + 1} poses={POSES} onFrame={onFrame} />
-          <div ref={phone} aria-hidden className="invisible absolute top-0 left-0 origin-top-left">
-            <PhoneScreen screen={tap.screen} locked={locked} />
-          </div>
+        <div className="absolute bottom-0 left-1/2 aspect-square h-[min(80svh,calc(100svh-155px))] -translate-x-1/2 side:left-[66%] side:h-svh">
+          <PhoneFilm ref={film} screen={{ w: SCREEN.w, h: SCREEN.h }}>
+            <AppScreen ref={screen} app={tap.app} phase={phase} />
+          </PhoneFilm>
         </div>
 
         <div className="relative mx-auto h-svh max-w-[1600px] px-5 pt-20 min-[380px]:pt-24 side:flex side:items-center md:px-10 side:pt-0">

@@ -26,12 +26,12 @@ Tek ürün, tek hikâye: "Telefonun yanında. Anahtarı uzakta." Kaydırdıkça 
 
 1. **Açılış** (`scenes/hero`): başlığın iki cümlesi bilerek birbirinden uzak durur.
 2. **Gece saati** (`scenes/clock-scene`): kaydırdıkça saat 22.14'ten 00.38'e gider, akış hiç bitmez.
-3. **Dokunma** (`scenes/tap-scene`): telefon away'e değer, sayfa geceden gündüze döner.
+3. **Dokunma** (`scenes/tap-scene`): telefon away'e değer, sayfa geceden gündüze döner. Ekranda uygulamanın gerçek ana ekranı çalışır (aşağıda "Telefon ve uygulama ekranı").
 4. **Ürün turu** (`scenes/product-scene`): dört poz; ölçüler ve mıknatıs.
 5. **Kimler için** (`scenes/day-scene`): günün dört saati, dört kişi.
 6. **Neden bu, kaça geliyor, künye, satın alma, sorular** (`sections/*`).
 
-Ortak parçalar: `use-scene-progress` (kaydırma ilerlemesi), `frame-sequence` (kare oynatıcı), `steps`, `ticks`.
+Ortak parçalar: `use-scene-progress` (kaydırma ilerlemesi), `frame-sequence` (kare oynatıcı), `use-frame-loop` (ekran karesi döngüsü), `steps`, `ticks`.
 "Hareketi azalt" ayarı açıksa ya da veri tasarrufu varsa yalnız ana pozlar gösterilir.
 
 ## Telefon kuralları
@@ -89,7 +89,18 @@ Satışın kendisi Shopier'de gerçekleşir; sitedeki Pixel yalnız Shopier'e ge
   Ham kare değişirse sırayla: `site_foto_urun.py`, `site_foto_kisi.py`, `site_kareleri.py … foto`.
 - Ürün hareketleri doğrudan 3B modelden: `../tasarim/scripts/away_site_sekans.py` (Blender) kareleri üretir,
   `../tasarim/scripts/site_kareleri.py` siteye uygun WebP'ye çevirir (`public/seq/`).
-- Telefonun ekranı görsel değil HTML: köşe koordinatları `src/content/ekran.json` içinde.
+
+### Telefon ve uygulama ekranı
+- **Ekran** (`components/app/app-screen.tsx`) görsel değil HTML. Ölçü, renk, yazı ve geçişler uygulama deposundaki ana ekranla aynı
+  (`src/app/(tabs)/index.tsx`, `components/stone-faces.tsx`, `theme/palette.ts`). Uygulama değişirse burası da değişmeli.
+- **Uygulamanın hareketi** (`lib/app-motion.ts`): basılı tutma, NFC penceresi, sayaç. Süreler uygulamadakiyle aynı ve zamana bağlı;
+  kaydırma yalnız hangi aşamada olunduğunu seçer. NFC penceresi iOS'un kendi penceresidir.
+- **Yazılar**: sözlüklerde `tap.app`; uygulamanın dil dosyalarından harfi harfine alındı.
+- **Telefonun yolu** (`scenes/phone-film.tsx`): cihaz, gölge ve telefon ayrı katman. En yakın iki kare, ekranın o andaki dört köşesine
+  perspektifle oturtulup karıştırılır; hareket kare sayısına değil ekranın tazeleme hızına bağlıdır. Köşeler `src/content/telefon.json` içinde (elle değiştirme).
+- **Ekrandaki 3B cihaz**: uygulamanın kendi modeli. Uygulamada model değişince:
+  `swift uygulama_cihaz.swift <uygulama deposu> <render klasörü>/cihaz`, sonra `site_kareleri.py <render klasörü> cihaz`.
+- **Telefonun yolu ya da ürün değişirse**: yol `../tasarim/scripts/telefon_yolu.py`; `away_site_sekans.py` ile `dokun`, sonra `site_kareleri.py <render klasörü> dokun`.
 
 ## Bekleme listesi
 - Form: `src/components/sections/waitlist-form.tsx`
