@@ -87,6 +87,7 @@ Satışın kendisi Shopier'de gerçekleşir; sitedeki Pixel yalnız Shopier'e ge
 - İçlerindeki ürün, `../tasarim/scripts/site_foto_urun.py` ile son tasarıma çevrilir (turuncu, gri, beyaz; yazı ve halka CAD ölçüsünde). Sonuç `../tasarim/site-foto/v3/`.
   İş sahnesindeki kadın `../tasarim/scripts/site_foto_kisi.py` ile eklenir (ham kareler `../tasarim/site-foto/flow/v3/`).
   Ham kare değişirse sırayla: `site_foto_urun.py`, `site_foto_kisi.py`, `site_kareleri.py … foto`.
+- Beyaz ürünün ön yüzü basılmış ürünün fotoğrafından gelir: `../tasarim/scripts/beyaz_yuz_foto.py` (girdi `../tasarim/site-foto/gercek/beyaz-on.png`).
 - Ürün hareketleri doğrudan 3B modelden: `../tasarim/scripts/away_site_sekans.py` (Blender) kareleri üretir,
   `../tasarim/scripts/site_kareleri.py` siteye uygun WebP'ye çevirir (`public/seq/`).
 
@@ -100,6 +101,7 @@ Satışın kendisi Shopier'de gerçekleşir; sitedeki Pixel yalnız Shopier'e ge
   perspektifle oturtulup karıştırılır; hareket kare sayısına değil ekranın tazeleme hızına bağlıdır. Köşeler `src/content/telefon.json` içinde (elle değiştirme).
 - **Ekrandaki 3B cihaz**: uygulamanın kendi modeli. Uygulamada model değişince:
   `swift uygulama_cihaz.swift <uygulama deposu> <render klasörü>/cihaz`, sonra `site_kareleri.py <render klasörü> cihaz`.
+- **Sahnedeki cihaz** beyaz, uygulamadaki cihazla aynı. Yalnız rengi değişirse: `away_site_sekans.py -- dokun <klasör>/dokun --katman zemin --renk <renk>`, sonra `site_kareleri.py <klasör> zemin`.
 - **Telefonun yolu ya da ürün değişirse**: yol `../tasarim/scripts/telefon_yolu.py`; `away_site_sekans.py` ile `dokun`, sonra `site_kareleri.py <render klasörü> dokun`.
 
 ## Bekleme listesi

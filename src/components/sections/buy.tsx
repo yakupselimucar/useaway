@@ -16,7 +16,7 @@ import { WaitlistForm } from "./waitlist-form";
 
 type Props = { lang: Locale; waitlist: Dictionary["waitlist"]; sale: Dictionary["sale"]; price: Dictionary["price"]; kvkkHref: string; safetyHref: string };
 
-const swatches: Record<ColorId, string> = { turuncu: "#f07238", gri: "#767d84", beyaz: "#dee4e8" };
+const swatches: Record<ColorId, string> = { turuncu: "#f07238", gri: "#767d84", beyaz: "#f1f4f6" };
 
 /**
  * Satın alma kutusu: renk seç, fiyatı gör.
